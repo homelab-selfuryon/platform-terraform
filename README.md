@@ -4,10 +4,10 @@ OpenTofu for everything outside the cluster that has an API, one root module per
 [`homelab-selfuryon`](https://github.com/homelab-selfuryon); the reasoning is in
 [`meta`](https://github.com/homelab-selfuryon/meta) (decisions, security baseline).
 
-| Folder                          | Manages                                                                                                         | Provider                               | Applied                                    |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------ |
-| [`github/`](github/README.md)   | org settings, teams, the 10 repositories, custom properties, environments, rulesets, Actions policy             | `integrations/github`                  | by the owner, from a laptop                |
-| [`openbao/`](openbao/README.md) | Kubernetes auth, KV v2 mount, audit device, one policy and role per app x environment, platform component roles | `hashicorp/vault` (works with OpenBao) | by the owner, over the private access path |
+| Folder                          | Manages                                                                                                                      | Provider                               | Applied                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------ |
+| [`github/`](github/README.md)   | org settings, teams, every repository (platform and catalog apps), custom properties, environments, rulesets, Actions policy | `integrations/github`                  | by the owner, from a laptop                |
+| [`openbao/`](openbao/README.md) | Kubernetes auth, KV v2 mount, audit device, one policy and role per app x environment, platform component roles              | `hashicorp/vault` (works with OpenBao) | by the owner, over the private access path |
 
 ## Rules
 
