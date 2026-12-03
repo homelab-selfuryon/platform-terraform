@@ -91,6 +91,7 @@ variable "allowed_action_patterns" {
     "oras-project/setup-oras@*",
     # Supply chain.
     "sigstore/cosign-installer@*",
+    "anchore/scan-action@*", # Grype scan of release images (app-release)
     "octo-sts/action@*",
     # Release and automation.
     "googleapis/release-please-action@*",
