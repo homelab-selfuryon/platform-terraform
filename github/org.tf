@@ -15,11 +15,14 @@ resource "github_organization_settings" "this" {
   members_can_create_public_repositories   = false
   members_can_create_private_repositories  = false
   members_can_create_internal_repositories = false
-  members_can_create_pages                 = false
-  members_can_create_public_pages          = false
-  members_can_create_private_pages         = false
-  members_can_fork_private_repositories    = false
-  web_commit_signoff_required              = false # commits are signed (rulesets); no DCO sign-off
+  # Pages: GitHub applies this to owners too (422 "organization administrators disabled Pages
+  # creation"), and only a repository admin can turn Pages on, so public sites are allowed;
+  # homelab-selfuryon.github.io is the one site (meta decisions.md, 2026-12-21).
+  members_can_create_pages              = true
+  members_can_create_public_pages       = true
+  members_can_create_private_pages      = false
+  members_can_fork_private_repositories = false
+  web_commit_signoff_required           = false # commits are signed (rulesets); no DCO sign-off
 
   dependency_graph_enabled_for_new_repositories                = true
   dependabot_alerts_enabled_for_new_repositories               = true
