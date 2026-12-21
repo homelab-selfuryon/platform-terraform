@@ -78,6 +78,16 @@ locals {
       tier        = "tier-2"
       is_template = true
     }
+    # The org's GitHub Pages site: articles about the platform. Built and deployed by its own
+    # Actions workflow (`pages`), so no `gh-pages` branch.
+    "homelab-selfuryon.github.io" = {
+      description = "Articles about the platform, published with GitHub Pages"
+      team        = "platform"
+      kind        = "docs"
+      tier        = "tier-3"
+      auto_init   = true
+      pages       = true
+    }
   }
 
   # App repositories come from the catalog; a new app creates a repository from the template.

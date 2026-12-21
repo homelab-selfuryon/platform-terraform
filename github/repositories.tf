@@ -13,6 +13,14 @@ resource "github_repository" "this" {
   has_wiki        = false
   has_discussions = false
 
+  # GitHub Pages from an Actions workflow in the repository (`pages` in locals.tf).
+  dynamic "pages" {
+    for_each = try(each.value.pages, false) ? [1] : []
+    content {
+      build_type = "workflow"
+    }
+  }
+
   allow_squash_merge          = true
   allow_merge_commit          = false
   allow_rebase_merge          = false
